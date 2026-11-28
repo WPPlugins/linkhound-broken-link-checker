@@ -22,6 +22,7 @@ class Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_post_linkhound_save_settings', array( __CLASS__, 'save_settings' ) );
+		Blc_Import::init();
 		add_action( 'admin_post_linkhound_enable_external', array( __CLASS__, 'enable_external' ) );
 
 		foreach ( array( 'scan', 'recheck', 'edit', 'unlink', 'ignore', 'unignore' ) as $action ) {
@@ -323,6 +324,7 @@ class Admin {
 		<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows "Settings saved." after our own redirect; nothing is changed. ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'linkhound-broken-link-checker' ); ?></p></div>
 		<?php endif; ?>
+		<?php Blc_Import::print_box(); ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="linkhound_save_settings" />
 			<?php wp_nonce_field( 'linkhound_settings' ); ?>
@@ -333,6 +335,12 @@ class Admin {
 						<?php foreach ( $types as $type ) : ?>
 							<label><input type="checkbox" name="linkhound[post_types][]" value="<?php echo esc_attr( $type->name ); ?>" <?php checked( in_array( $type->name, $s['post_types'], true ) ); ?> /> <?php echo esc_html( $type->labels->name ); ?></label><br />
 						<?php endforeach; ?>
+						<p class="description">
+							<?php
+							/* translators: %s: list of link sources, e.g. "Elementor, ACF, Menus". */
+							echo esc_html( sprintf( __( 'Also found and fixed: links in %s. Elementor and ACF are picked up automatically when those plugins are active.', 'linkhound-broken-link-checker' ), implode( ', ', Coverage::active_sources() ) ) );
+							?>
+						</p>
 					</td>
 				</tr>
 				<tr>

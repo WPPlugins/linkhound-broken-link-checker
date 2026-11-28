@@ -17,7 +17,7 @@ function linkhound_uninstall_site(): void {
 	LinkHound\DB::drop_tables();
 	LinkHound\DB::delete_notices();
 
-	foreach ( array( 'linkhound_settings', 'linkhound_db_version', 'linkhound_parse_cursor' ) as $option ) {
+	foreach ( array( 'linkhound_settings', 'linkhound_db_version', 'linkhound_parse_cursor', 'linkhound_coverage', 'linkhound_blc_imported' ) as $option ) {
 		delete_option( $option );
 	}
 	delete_transient( 'linkhound_lock' );

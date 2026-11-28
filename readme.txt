@@ -4,7 +4,7 @@ Tags: broken links, broken link checker, link checker, dead links, 404
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Find and fix broken links and images. Runs on your own server and re-checks fail
 == Description ==
 
 LinkHound finds broken links and images in your posts and pages, and lets you fix them from one screen.
+
+> "My plugins focus on showing what's important and what I believe is worth seeing. They should be easy to read and easy to navigate. The advanced options are there, but the easy, lightweight side comes first, because that's what matters most for most people. The free plugin is complete, with Pro perks on top. That's it." - Oliver, who makes LinkHound
 
 How it works:
 
@@ -34,6 +36,7 @@ How it works:
 = What gets checked =
 
 * Links in posts, pages and any public custom post type
+* Links in Elementor pages, Theme Builder headers and footers, ACF fields and custom menu links
 * Images and embedded iframes
 * Links to your own site, always
 * Links to other websites, only after you turn this on (see below)
@@ -109,6 +112,11 @@ Only if you turn on checking of external links (it's off by default). Then your 
 
 == Changelog ==
 
+= 0.3.2 =
+* New: links in Elementor pages (including Theme Builder headers and footers), ACF fields (URL, link, WYSIWYG and oEmbed, also in repeaters) and custom menu links are found and fixed, free. Elementor and ACF are picked up when those plugins are active.
+* New: moving from Broken Link Checker? Its "exclude" list and notification email can be brought over in one click (Settings tab, only shown when its settings are on the site).
+* Fix: a broken link to a page that was trashed while an older page with the same address was already in the trash now says so ("... is in the trash") with Put it back.
+
 = 0.3.1 =
 * Privacy: "Never check these domains" now applies to every request the moment it is saved. Links to those domains are removed from the list at once, a scan that is already running stops requesting them, and a redirect that leads to one of them is not followed.
 * Unticking "Images" or a content type drops those links right away, not at the end of the next scan.
@@ -116,17 +124,5 @@ Only if you turn on checking of external links (it's off by default). Then your 
 * The Settings tab is shown to administrators only.
 * Uninstalling on a multisite network cleans up every site.
 * Security hardening: output is escaped where it is printed, every form field is cleaned where it is read, and no database query contains a variable.
-
-= 0.3.0 =
-* Privacy: with checking of other websites off, no request reaches another website from any path. Links found earlier are no longer rechecked, a check already running stops at once, and redirects from your own site to another website are not followed.
-* Redirects are now followed one hop at a time (at most 5), and every hop is checked against your settings.
-* New: trashing a page that other pages link to checks those links right away and shows how many broke, with Undo (the page comes back published, not as a draft).
-* New: a broken link to one of your own pages explains itself (in the trash, or not published) with a one-click fix. With TrailBook - Activity Log, it also shows who did it and when.
-* New: with TrailBook - Activity Log, every link fix is written to the log with the old and new address.
-* New: links to another language's home page on Polylang and WPML sites are checked directly.
-* New: choose where LinkHound sits in the admin menu (under Quiet Plugins, as its own menu item, under Settings or under Tools) and give it your own name.
-* New look: LinkHound now lives under Quiet Plugins in the admin menu, with a clearer header that says what needs your attention, and the same tabs and layout as the other Quiet Plugins.
-* New: select several links and recheck, ignore or unlink them in one go.
-* Scan now moved to the top of the page.
 
 Older versions: see changelog.txt in the plugin folder.

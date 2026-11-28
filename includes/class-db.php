@@ -178,6 +178,28 @@ class DB {
 		);
 	}
 
+	/** Forget every instance of one kind of source (menus are indexed from scratch on each full scan). */
+	public static function delete_instances_of_type( string $object_type ): void {
+		global $wpdb;
+		$wpdb->delete( self::instances_table(), array( 'object_type' => $object_type ) );
+	}
+
+	/** Published "Custom Link" menu items: the only menu items with an address of their own. */
+	public static function custom_menu_item_ids(): array {
+		global $wpdb;
+		return array_map(
+			'intval',
+			(array) $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT p.ID FROM %i p INNER JOIN %i m ON m.post_id = p.ID AND m.meta_key = '_menu_item_type'
+					WHERE p.post_type = 'nav_menu_item' AND p.post_status = 'publish' AND m.meta_value = 'custom'",
+					$wpdb->posts,
+					$wpdb->postmeta
+				)
+			)
+		);
+	}
+
 	/** Remove links no longer used anywhere. */
 	public static function delete_orphans(): int {
 		global $wpdb;
@@ -361,10 +383,13 @@ class DB {
 		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_type FROM %i WHERE ID > %d AND post_status = 'publish' ORDER BY ID ASC LIMIT %d", $wpdb->posts, $after_id, $limit ) );
 	}
 
-	/** IDs of trashed posts that had this slug (WordPress renames it to "slug__trashed"). */
+	/**
+	 * IDs of trashed posts that had this slug. WordPress renames it to "slug__trashed",
+	 * or "slug__trashed-2" when another page with that address is already in the trash.
+	 */
 	public static function trashed_ids_by_slug( string $slug ): array {
 		global $wpdb;
-		return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM %i WHERE post_status = 'trash' AND post_name = %s LIMIT 5", $wpdb->posts, $slug . '__trashed' ) ) );
+		return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM %i WHERE post_status = 'trash' AND ( post_name = %s OR post_name LIKE %s ) ORDER BY post_modified_gmt DESC LIMIT 5", $wpdb->posts, $slug . '__trashed', $wpdb->esc_like( $slug . '__trashed-' ) . '%' ) ) );
 	}
 
 	/** The newest post that has (or had) this slug and is not published, or 0. */

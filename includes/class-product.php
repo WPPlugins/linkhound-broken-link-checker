@@ -35,7 +35,6 @@ class Product {
 					__( 'Instant alerts by email, Slack, Discord or webhook', 'linkhound-broken-link-checker' ),
 					__( 'A 404 log of the missing pages visitors run into', 'linkhound-broken-link-checker' ),
 					__( 'Redirects: send old addresses to the right page in one click', 'linkhound-broken-link-checker' ),
-					__( 'Links inside Elementor, ACF fields and menus', 'linkhound-broken-link-checker' ),
 					__( 'Branded client reports, scheduled full scans and CSV export', 'linkhound-broken-link-checker' ),
 				),
 			),

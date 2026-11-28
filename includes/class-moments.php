@@ -86,9 +86,10 @@ class Moments {
 		}
 		$p              = clone $post;
 		$p->post_status = 'publish';
-		if ( str_ends_with( (string) $p->post_name, '__trashed' ) ) {
+		// "slug__trashed", or "slug__trashed-2" when that address was already in the trash.
+		if ( preg_match( '/^(.*)__trashed(-\d+)?$/', (string) $p->post_name, $m ) ) {
 			$want         = (string) get_post_meta( $p->ID, '_wp_desired_post_slug', true );
-			$p->post_name = '' !== $want ? $want : substr( (string) $p->post_name, 0, -9 );
+			$p->post_name = '' !== $want ? $want : $m[1];
 		}
 		return '' === (string) $p->post_name ? '' : (string) get_permalink( $p );
 	}

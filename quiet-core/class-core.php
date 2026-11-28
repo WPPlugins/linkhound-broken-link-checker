@@ -917,7 +917,11 @@ class Core {
 									<?php foreach ( (array) $c['sum']['stats'] as $stat ) : ?>
 										<div<?php echo empty( $stat[2] ) ? '' : ' class="is-' . esc_attr( $stat[2] ) . '"'; ?>>
 											<dt><?php echo esc_html( $stat[1] ); ?></dt>
+											<?php if ( ! empty( $stat[3] ) ) : // Optional 4th item: where the number leads. ?>
+											<dd><a href="<?php echo esc_url( (string) $stat[3] ); ?>"><?php echo esc_html( $stat[0] ); ?></a></dd>
+										<?php else : ?>
 											<dd><?php echo esc_html( $stat[0] ); ?></dd>
+										<?php endif; ?>
 										</div>
 									<?php endforeach; ?>
 								</dl>

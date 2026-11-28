@@ -270,6 +270,9 @@
 .qp-stats dt { font-size: 13px; color: var(--qp-text-2); }
 .qp-stats dd { margin: 0; font-size: 22px; font-weight: 600; color: var(--qp-text); }
 .qp-stats .is-bad dd { color: var(--qp-bad); }
+/* A stat that leads somewhere looks like the others; the underline shows it can be clicked. */
+.qp-stats dd a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--qp-text-2); }
+.qp-stats dd a:hover, .qp-stats dd a:focus { text-decoration-color: currentColor; }
 
 .qp-together { margin-top: 16px; padding: 8px 24px 8px; }
 .qp-wrap .qp-together h2 { font-size: 17px; font-weight: 600; margin: 16px 0 2px; }
