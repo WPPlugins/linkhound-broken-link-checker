@@ -1,0 +1,86 @@
+/* LinkHound: stats, opt-in and the links table. Header, tabs, buttons and fields come from quiet-core. */
+
+.linkhound-summary {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0 0 12px;
+	max-width: 1100px;
+}
+.linkhound .lh-stat {
+	background: #fff;
+	border: 1px solid #e6e9f0;
+	border-radius: 14px;
+	padding: 16px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.linkhound .lh-stat span { color: #4a5675; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.linkhound .lh-stat span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #c3c4c7; }
+.linkhound .lh-stat strong { font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; color: #12203d; }
+.linkhound .lh-stat.lh-broken span::before { background: #d63638; }
+.linkhound .lh-stat.lh-suspect span::before { background: #dba617; }
+.linkhound .lh-stat.lh-redirect span::before { background: #2457d6; }
+.linkhound .lh-stat.lh-ok span::before { background: #00a32a; }
+
+/* Scan now on the tabs' line at the right, its progress text just left of it. */
+.linkhound .lh-scan { display: flex; align-items: center; justify-content: flex-end; gap: 12px; color: #4a5675; }
+.linkhound .lh-explain { max-width: 820px; margin: 0 0 16px; color: #5b6680; }
+
+.linkhound .lh-optin {
+	max-width: 820px;
+	margin: 0 0 20px;
+	padding: 6px 20px 16px;
+	background: #eaf1ff;
+	border-radius: 14px;
+}
+.linkhound .lh-optin p { margin: 10px 0; }
+.linkhound .lh-indent { margin: 0 0 6px 24px; }
+
+/* The links table, as a card */
+.linkhound .wp-list-table {
+	border: 1px solid #e6e9f0;
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: none;
+}
+.linkhound .wp-list-table thead th,
+.linkhound .wp-list-table tfoot th { color: #5b6680; font-weight: 500; }
+.linkhound .wp-list-table td { padding-top: 12px; padding-bottom: 12px; }
+.linkhound .subsubsub { margin-bottom: 8px; }
+
+.linkhound .lh-badge {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #f0f0f1;
+	color: #3c434a;
+}
+.linkhound .lh-badge.lh-broken { background: #fcf0f1; color: #b32d2e; }
+.linkhound .lh-badge.lh-suspect { background: #fcf6e3; color: #8a6100; }
+.linkhound .lh-badge.lh-redirect { background: #eaf1ff; color: #1a43ab; }
+.linkhound .lh-badge.lh-ok { background: #e8f6ec; color: #00712a; }
+.linkhound .lh-badge.lh-unverified { background: #f2f4f8; color: #4a5675; }
+
+.linkhound .lh-url { word-break: break-all; font-weight: 600; }
+.linkhound .lh-final { color: #5b6680; word-break: break-all; }
+.linkhound tr.lh-working { opacity: .5; pointer-events: none; }
+.linkhound tr.lh-done { opacity: 0; transition: opacity .4s; }
+.linkhound .column-status { width: 22%; }
+.linkhound .column-checked { width: 12%; }
+
+@media (max-width: 782px) {
+	.linkhound-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.linkhound tr.lh-done { transition: none; }
+}
+
+/* "Old pricing is in the trash. Put it back" under a broken link to our own site. */
+.lh-why {
+	margin: 8px 0 0;
+	font-size: 13px;
+}

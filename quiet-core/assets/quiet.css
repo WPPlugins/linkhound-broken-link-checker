@@ -1,0 +1,361 @@
+/* Quiet Plugins: the shared admin look. Calm, roomy, colour only where it means something. */
+
+.qp-wrap {
+	--qp-text: #12203d;
+	--qp-text-2: #4a5675;
+	--qp-muted: #5b6680;
+	--qp-line: #e6e9f0;
+	--qp-soft: #f2f4f8;
+	--qp-accent: #2457d6;
+	--qp-accent-dark: #1a43ab;
+	--qp-bad: #b32d2e;
+	--qp-bad-bg: #fcf0f1;
+	--qp-warn: #8a6100;
+	--qp-warn-bg: #fcf6e3;
+	--qp-good: #00712a;
+	--qp-good-bg: #e8f6ec;
+	margin: 0 0 0 -20px;
+	color: var(--qp-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+.qp-wrap a { color: var(--qp-accent); }
+.qp-wrap a:hover { color: var(--qp-accent-dark); }
+
+/* Header */
+.qp-hero {
+	background: var(--qp-tint, #eaf1ff);
+	padding: 28px 40px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px;
+}
+.qp-hero-icon { width: 56px; height: 56px; flex-shrink: 0; }
+.qp-hero-text { flex: 1 1 280px; min-width: 0; }
+.qp-wrap .qp-eyebrow {
+	margin: 0 0 2px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	color: var(--qp-hue, #1a43ab);
+}
+/* "Quiet Plugins > LinkHound": the way back to Home. */
+.qp-wrap .qp-eyebrow-home { color: inherit; opacity: .7; text-decoration: none; transition: opacity .15s; }
+.qp-wrap .qp-eyebrow-home:hover,
+.qp-wrap .qp-eyebrow-home:focus { opacity: 1; text-decoration: underline; }
+.qp-wrap .qp-eyebrow-sep { opacity: .5; margin: 0 4px; }
+.qp-wrap .qp-hero h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 28px;
+	line-height: 1.25;
+	font-weight: 600;
+	letter-spacing: -.02em;
+	color: var(--qp-text);
+}
+.qp-wrap .qp-subline { margin: 4px 0 0; font-size: 13px; color: var(--qp-text-2); }
+.qp-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+/* "How to use X": always there, never loud. */
+.qp-wrap .qp-help {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 12px 6px 8px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .6);
+	color: var(--qp-hue, #1a43ab);
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color .15s;
+}
+.qp-wrap .qp-help:hover,
+.qp-wrap .qp-help:focus { background: #fff; color: var(--qp-hue, #1a43ab); }
+.qp-wrap .qp-help .dashicons { font-size: 18px; width: 18px; height: 18px; }
+.qp-wrap .wp-header-end { margin: 0; border: 0; height: 0; }
+
+/* Body */
+.qp-body { padding: 24px 40px 48px; max-width: 1100px; }
+.qp-wrap .notice { margin: 16px 40px 0; }
+.qp-muted { color: var(--qp-muted); }
+
+/* Tabs */
+.qp-tabs {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 3px;
+	margin: 0 0 20px;
+	background: #e4e7ee;
+	border-radius: 10px;
+}
+.qp-tabs-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.qp-tabs-aside { display: flex; align-items: center; gap: 12px; min-height: 40px; margin: 0 0 20px; }
+.qp-wrap .qp-tab {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 16px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--qp-text-2);
+	text-decoration: none;
+	transition: background-color .15s ease, color .15s ease;
+}
+.qp-wrap .qp-tab:hover { color: var(--qp-text); background: rgba(255, 255, 255, .5); }
+.qp-wrap .qp-tab:focus { outline: 2px solid var(--qp-accent); outline-offset: 1px; box-shadow: none; }
+.qp-wrap .qp-tab.is-active { background: #fff; color: var(--qp-text); font-weight: 600; box-shadow: 0 1px 2px rgba(18, 32, 61, .12); }
+
+/* Buttons: ours, and WordPress's own buttons on our screens */
+.qp-wrap .qp-btn,
+.qp-wrap .button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 0 16px;
+	border: 1px solid #d5dbe7;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--qp-text);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	box-shadow: none;
+	transition: background-color .15s ease, border-color .15s ease;
+}
+.qp-wrap .qp-btn:hover,
+.qp-wrap .button:hover { background: var(--qp-soft); border-color: #c4ccdc; color: var(--qp-text); }
+.qp-wrap .qp-btn-primary,
+.qp-wrap .button-primary { background: var(--qp-accent); border-color: var(--qp-accent); color: #fff; font-weight: 600; }
+.qp-wrap .qp-btn-primary:hover,
+.qp-wrap .button-primary:hover { background: var(--qp-accent-dark); border-color: var(--qp-accent-dark); color: #fff; }
+.qp-wrap button.qp-btn { font-family: inherit; cursor: pointer; }
+.qp-wrap .qp-btn:disabled { opacity: .6; cursor: default; }
+.qp-wrap .qp-btn:focus,
+.qp-wrap .button:focus { outline: 2px solid var(--qp-accent); outline-offset: 1px; box-shadow: none; }
+
+/* Fields */
+.qp-wrap select,
+.qp-wrap input[type="search"],
+.qp-wrap input[type="text"],
+.qp-wrap input[type="url"],
+.qp-wrap input[type="email"] {
+	min-height: 36px;
+	border: 1px solid #d5dbe7;
+	border-radius: 10px;
+	color: var(--qp-text);
+}
+.qp-wrap select { padding: 0 28px 0 12px; }
+.qp-wrap input[type="search"],
+.qp-wrap input[type="text"],
+.qp-wrap input[type="url"],
+.qp-wrap input[type="email"] { padding: 0 12px; }
+.qp-wrap select:focus,
+.qp-wrap input:focus { border-color: var(--qp-accent); box-shadow: 0 0 0 1px var(--qp-accent); }
+
+/* Cards */
+.qp-card {
+	background: #fff;
+	border: 1px solid var(--qp-line);
+	border-radius: 14px;
+}
+/* The same space on all four sides, whatever the panel starts or ends with. */
+.qp-panel { background: #fff; border: 1px solid var(--qp-line); border-radius: 14px; padding: 24px; }
+.qp-wrap .qp-panel > :first-child,
+.qp-panel > form:first-child > :first-child,
+.qp-panel > .qp-with-aside:first-child,
+.qp-panel > form > :is(input[type="hidden"], .screen-reader-text) + :is(h2, h3, p, table, div, .notice),
+.qp-panel > form > :is(input[type="hidden"], .screen-reader-text) + :is(h2, h3, p, table, div) > :first-child { margin-top: 0; }
+.qp-wrap .qp-panel > :last-child,
+.qp-panel > form:last-child > :last-child,
+.qp-panel > form:last-child > p.submit:last-child { margin-bottom: 0; padding-bottom: 0; }
+.qp-panel h2 { font-size: 16px; font-weight: 600; margin: 24px 0 6px; }
+.qp-panel .form-table th { padding-left: 0; font-weight: 500; }
+.qp-panel .form-table { margin-top: 4px; }
+.qp-panel .submit { padding-bottom: 0; }
+
+.qp-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	background: var(--qp-good-bg);
+	color: var(--qp-good);
+}
+
+/* The free plugin's quiet "what Pro adds" card */
+.qp-pro-card { margin-top: 20px; padding: 6px 28px 22px; max-width: 760px; }
+.qp-pro-card .qp-eyebrow { margin-top: 18px; }
+.qp-wrap .qp-pro-card h2 { font-size: 17px; font-weight: 600; margin: 2px 0 10px; }
+.qp-pro-card ul { margin: 0 0 16px; padding: 0; list-style: none; }
+.qp-pro-card li { margin: 0 0 6px; padding-left: 22px; position: relative; color: var(--qp-text-2); }
+.qp-pro-card li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 10px; height: 6px; border-left: 2px solid var(--qp-accent); border-bottom: 2px solid var(--qp-accent); transform: rotate(-45deg); }
+.qp-pro-line { margin: -4px 0 0; font-size: 13px; }
+
+/* Settings with the Pro card beside it: always in view, no scrolling to find it. */
+.qp-with-aside { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+.qp-with-aside .qp-aside { position: sticky; top: 52px; }
+.qp-with-aside .qp-pro-card { margin-top: 0; padding: 6px 26px 24px; }
+.qp-with-aside .qp-pro-card li { margin-bottom: 8px; line-height: 1.5; }
+.qp-body:has(.qp-with-aside) { max-width: 1320px; }
+@media (max-width: 1260px) {
+	.qp-with-aside { grid-template-columns: minmax(0, 1fr); }
+	.qp-with-aside .qp-aside { position: static; }
+}
+.qp-pill-pro { margin-left: 6px; vertical-align: 2px; background: #eaf1ff; color: var(--qp-accent-dark); }
+.qp-panel > .notice { margin: 16px 0 4px; }
+
+/* The license SDK's account and activation screens, framed in a plugin's header and tabs */
+.qp-framed .qp-panel { padding-top: 12px; }
+.qp-framed .qp-license-summary { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #f0f2f6; }
+.qp-framed .qp-panel .wrap { margin: 0; }
+.qp-framed .qp-panel .nav-tab-wrapper { display: none; } /* The license SDK's own one-tab bar; our tabs are above. */
+.qp-framed .qp-panel .postbox { border: 0; box-shadow: none; background: transparent; }
+.qp-framed .qp-panel .postbox .hndle,
+.qp-framed .qp-panel .postbox h3 { border: 0; padding-left: 0; }
+.qp-framed .qp-panel table.fs-key-value-table { border-collapse: collapse; }
+.qp-framed .qp-panel .fs-key-value-table tr td { border-top: 1px solid #f0f2f6; padding: 10px 12px 10px 0; }
+.qp-framed .qp-panel code,
+.qp-framed .qp-panel var,
+.qp-framed .qp-panel .fs-key-value-table td { font-family: inherit; font-style: normal; background: transparent; }
+
+/* The license SDK's "Change license" popup: it wraps the "Other" key field in a 30px box with
+   overflow hidden, but WordPress's admin fields are taller now, so it got cut off. */
+.fs-modal.fs-modal-license-activation td.fs-other-license-key-container > div { height: auto; overflow: visible; display: flex; align-items: center; gap: 8px; }
+.fs-modal.fs-modal-license-activation td.fs-other-license-key-container > div input[type="text"] { flex: 1; min-width: 0; }
+.fs-modal.fs-modal-license-activation td.fs-other-license-key-container > div label { white-space: nowrap; }
+.fs-modal .fs-modal-body table td { vertical-align: middle; padding-top: 4px; padding-bottom: 4px; }
+
+/* Home */
+.qp-body:has(.qp-products) { max-width: 1320px; }
+.qp-wrap .qp-section-title { font-size: 17px; font-weight: 600; color: var(--qp-text); margin: 0 0 12px; }
+.qp-wrap .qp-contact { margin: 24px 0 0; font-size: 13px; color: var(--qp-muted); }
+
+/* "Update available": in the plugin's header and on its Home card. */
+.qp-wrap .qp-update {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px 6px 9px;
+	border-radius: 999px;
+	background: #e7f0fd; /* Soft blue: something you can do, not a warning (owner picked it). */
+	color: #1a4fb5;
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color .15s;
+}
+.qp-wrap .qp-update:hover,
+.qp-wrap .qp-update:focus { background: #d4e4fb; color: #123d8f; }
+.qp-wrap .qp-update .dashicons { font-size: 16px; width: 16px; height: 16px; }
+.qp-product .qp-update { margin-top: 14px; align-self: flex-start; width: fit-content; }
+/* Three in a row; two on mid-size screens, one on phones (see the 782px block). */
+.qp-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1260px) { .qp-products { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qp-product { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+.qp-product .qp-stats { gap: 16px 24px; }
+.qp-product .qp-pro-line { margin-top: auto; }
+.qp-product-head { display: flex; align-items: center; gap: 14px; }
+.qp-product-head img { width: 52px; height: 52px; flex-shrink: 0; }
+.qp-product-name { flex: 1; min-width: 0; }
+.qp-wrap .qp-product-name h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--qp-text); }
+.qp-wrap .qp-product-name p { margin: 2px 0 0; font-size: 13px; color: var(--qp-muted); }
+.qp-stats { display: flex; flex-wrap: wrap; gap: 28px; margin: 0; }
+.qp-stats div { display: flex; flex-direction: column-reverse; }
+.qp-stats dt { font-size: 13px; color: var(--qp-text-2); }
+.qp-stats dd { margin: 0; font-size: 22px; font-weight: 600; color: var(--qp-text); }
+.qp-stats .is-bad dd { color: var(--qp-bad); }
+
+.qp-together { margin-top: 16px; padding: 8px 24px 8px; }
+.qp-wrap .qp-together h2 { font-size: 17px; font-weight: 600; margin: 16px 0 2px; }
+.qp-together > p { margin: 0 0 8px; font-size: 13px; }
+.qp-together ul { margin: 0; }
+.qp-together li { display: flex; align-items: center; gap: 16px; padding: 14px 0; margin: 0; border-top: 1px solid #f0f2f6; }
+.qp-together-text { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.qp-together-text strong { font-weight: 600; }
+.qp-together-text span { font-size: 13px; color: var(--qp-muted); }
+
+@media (max-width: 782px) {
+	.qp-wrap { margin-left: -10px; }
+	.qp-hero { padding: 20px 16px; }
+	.qp-body { padding: 20px 16px 40px; }
+	.qp-wrap .notice { margin: 12px 16px 0; }
+	.qp-wrap .qp-hero h1 { font-size: 23px; }
+	.qp-products { grid-template-columns: 1fr; }
+	.qp-panel { padding: 4px 16px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qp-wrap .qp-tab, .qp-wrap .qp-btn, .qp-wrap .button { transition: none; }
+}
+
+/* ------------------------------------------------------------------
+ * Together: one look for "another Quiet Plugin knew this".
+ * The answering plugin's icon + its own tint, so people learn to spot it.
+ * Lives outside .qp-wrap too (LinkHound rows, edit.php notices).
+ * ------------------------------------------------------------------ */
+.qp-moment {
+	--qp-moment-tint: #eaf1ff;
+	--qp-moment-ink: #1a43ab;
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 8px 0 2px;
+	padding: 8px 12px;
+	border-radius: 10px;
+	background: var(--qp-moment-tint);
+	color: #1d2327;
+	font-size: 13px;
+	line-height: 1.45;
+	max-width: 640px;
+}
+.qp-moment-icon {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin-top: 1px;
+	border-radius: 5px;
+}
+.qp-moment-body { min-width: 0; }
+.qp-moment p { margin: 0; font-size: 13px; }
+.qp-moment-from {
+	font-weight: 600;
+	color: var(--qp-moment-ink);
+}
+.qp-moment-actions { margin-top: 2px !important; }
+.qp-moment-actions a {
+	color: var(--qp-moment-ink);
+	font-weight: 500;
+}
+.qp-moment-actions a:hover { text-decoration: none; }
+.qp-moment-actions span { color: var(--qp-moment-ink); opacity: .5; margin: 0 2px; }
+.notice .qp-moment { margin: 8px 0; }
+
+/* Better together: the icons of the plugins that work together, overlapping. */
+/*
+ * One row per plugin: its own icon, a small "+", then the plugins it works with
+ * stacked on each other. The icon column has one fixed width, so the text of
+ * every row starts at the same place however many partners a row has.
+ */
+.qp-together-icons { flex: none; width: 150px; display: flex; align-items: center; gap: 8px; }
+.qp-together-icons img { display: block; border-radius: 8px; }
+.qp-together-lead img { width: 36px; height: 36px; }
+.qp-together-join { flex: none; color: var(--qp-muted); opacity: .7; }
+.qp-together-partners { display: flex; }
+.qp-together-partners img { width: 30px; height: 30px; box-shadow: 0 0 0 2px #fff; }
+.qp-together-partners img + img { margin-left: -10px; }
+.qp-together li.qp-together-group { align-items: flex-start; }
+.qp-together-text strong { font-size: 14px; line-height: 36px; }
+.qp-together-items { display: flex; flex-direction: column; gap: 6px; margin: 0 0 2px; }
+.qp-together-text .qp-together-item { color: var(--qp-muted); font-size: 13px; line-height: 1.45; }
+.qp-together-item b { color: var(--qp-text, #1d2327); font-weight: 500; margin-right: 4px; }
+.qp-together-group .qp-pill { margin-top: 7px; }
+@media (max-width: 600px) {
+	.qp-together li.qp-together-group { flex-wrap: wrap; }
+	.qp-together-text { flex-basis: 100%; order: 3; }
+}

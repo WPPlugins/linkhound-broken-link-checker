@@ -1,0 +1,13 @@
+LinkHound - Broken Link Checker: older versions
+(The current versions are in readme.txt.)
+
+= 0.2.1 =
+* Checking links to other websites is now off by default and has to be turned on by an administrator.
+* Clearer readme.
+
+= 0.2.0 =
+* Developer hooks so add-ons can add link sources, fix actions, admin tabs and row actions, answer link checks, and react to link status changes.
+* Admin script now loads with a defer strategy.
+
+= 0.1.0 =
+* First release.
