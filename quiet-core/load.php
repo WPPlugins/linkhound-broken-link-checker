@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Bump this (and QP_CORE_VERSION in class-core.php) whenever the core changes.
 $quiet_plugins_core_this = array(
-	'version' => '1.7.2',
+	'version' => '1.7.4',
 	'dir'     => __DIR__ . '/',
 	'url'     => plugin_dir_url( __FILE__ ),
 );

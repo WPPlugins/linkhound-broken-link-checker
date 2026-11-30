@@ -86,7 +86,7 @@ class Core {
 		if ( ! $p ) {
 			return $text;
 		}
-		return sprintf(
+		$line = sprintf(
 			'<span class="qp-footer-contact">%1$s <a href="%2$s" target="_blank" rel="noopener noreferrer">%3$s<span class="screen-reader-text"> %4$s</span></a></span>',
 			/* translators: %s: plugin name. */
 			esc_html( sprintf( __( 'A question, a problem or an idea about %s?', 'linkhound-broken-link-checker' ), $p['name'] ) ),
@@ -94,6 +94,19 @@ class Core {
 			esc_html__( 'Write to me', 'linkhound-broken-link-checker' ),
 			esc_html__( '(opens in a new tab)', 'linkhound-broken-link-checker' )
 		);
+		// A review link, only once the plugin is listed (product key 'reviews'). One quiet
+		// sentence in the footer: no notice, no timer, nothing to dismiss, for praise or not.
+		$reviews = (string) ( $p['reviews'] ?? '' );
+		if ( '' !== $reviews ) {
+			$line .= sprintf(
+				' <span class="qp-footer-review">%1$s <a href="%2$s" target="_blank" rel="noopener noreferrer">%3$s<span class="screen-reader-text"> %4$s</span></a></span>',
+				esc_html__( 'Liked it, or not?', 'linkhound-broken-link-checker' ),
+				esc_url( $reviews ),
+				esc_html__( 'Leave a review on WordPress.org', 'linkhound-broken-link-checker' ),
+				esc_html__( '(opens in a new tab)', 'linkhound-broken-link-checker' )
+			);
+		}
+		return $line;
 	}
 
 	/** The search the "Quiet Plugins" view uses: our Author name, shown by WordPress's own search. */

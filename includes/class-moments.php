@@ -32,6 +32,33 @@ class Moments {
 		add_action( 'admin_notices', array( __CLASS__, 'notice' ) );
 		add_action( 'admin_post_linkhound_untrash', array( __CLASS__, 'undo_trash' ) );
 		add_filter( 'quiet_plugins_ask_links_to', array( __CLASS__, 'links_to' ), 10, 2 );
+		add_filter( 'quiet_plugins_ask_links_http', array( __CLASS__, 'links_http' ), 10, 2 );
+	}
+
+	/**
+	 * Together question "links_http": how many links on the site start with http://?
+	 * (GooseWatch asks when the home page loads something over http://: those are the places to look.)
+	 * A count of addresses is not private; cron has no user to ask.
+	 */
+	public static function links_http( $answers, $about ) {
+		$answers = (array) $answers;
+		if ( ! wp_doing_cron() && ! current_user_can( 'edit_posts' ) ) {
+			return $answers;
+		}
+		$count = DB::count_http_links();
+		if ( ! $count ) {
+			return $answers;
+		}
+		$answers[] = array(
+			'product' => 'linkhound',
+			'count'   => $count,
+			/* translators: %s: number of links. */
+			'text'    => esc_html( sprintf( _n( '%s link on your site starts with http://.', '%s links on your site start with http://.', $count, 'linkhound-broken-link-checker' ), number_format_i18n( $count ) ) ),
+			'actions' => array(
+				array( __( 'See the links', 'linkhound-broken-link-checker' ), add_query_arg( array( 'page' => 'linkhound', 's' => rawurlencode( 'http://' ) ), admin_url( 'admin.php' ) ) ),
+			),
+		);
+		return $answers;
 	}
 
 	/**

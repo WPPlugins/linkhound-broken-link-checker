@@ -3,7 +3,7 @@
  * Plugin Name:       LinkHound - Broken Link Checker
  * Plugin URI:        https://quietplugins.com/linkhound/
  * Description:       Finds broken links and images on your site. Runs on your own server with no account, and re-checks failing links before it reports them.
- * Version:           0.3.2
+ * Version:           0.3.3
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Quiet Plugins
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LINKHOUND_VERSION', '0.3.2' );
+define( 'LINKHOUND_VERSION', '0.3.3' );
 define( 'LINKHOUND_FILE', __FILE__ );
 define( 'LINKHOUND_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LINKHOUND_URL', plugin_dir_url( __FILE__ ) );

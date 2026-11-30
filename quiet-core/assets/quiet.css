@@ -1,5 +1,9 @@
 /* Quiet Plugins: the shared admin look. Calm, roomy, colour only where it means something. */
 
+/* Footer: the contact line and the review line each get their own line. */
+.qp-footer-contact,
+.qp-footer-review { display: block; }
+
 .qp-wrap {
 	--qp-text: #12203d;
 	--qp-text-2: #4a5675;

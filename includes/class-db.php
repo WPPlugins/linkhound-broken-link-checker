@@ -311,6 +311,12 @@ class DB {
 		$wpdb->update( self::links_table(), $data, array( 'id' => $id ) );
 	}
 
+	/** How many of the links LinkHound knows (and is not told to ignore) start with http://, not https://. */
+	public static function count_http_links(): int {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE ignored = 0 AND url LIKE %s', self::links_table(), $wpdb->esc_like( 'http://' ) . '%' ) );
+	}
+
 	/** Counts per status, plus 'ignored' and 'all'. */
 	public static function status_counts(): array {
 		global $wpdb;

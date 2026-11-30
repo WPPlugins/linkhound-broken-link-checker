@@ -4,7 +4,7 @@ Tags: broken links, broken link checker, link checker, dead links, 404
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Find and fix broken links and images. Runs on your own server and re-checks fail
 
 LinkHound finds broken links and images in your posts and pages, and lets you fix them from one screen.
 
-> "My plugins focus on showing what's important and what I believe is worth seeing. They should be easy to read and easy to navigate. The advanced options are there, but the easy, lightweight side comes first, because that's what matters most for most people. The free plugin is complete, with Pro perks on top. That's it." - Oliver, who makes LinkHound
+> "My plugins focus on showing what's important and what I believe is worth seeing. They should be easy to read and easy to navigate. The advanced options are there, but the easy, lightweight side comes first, because that's what matters most for most people. The free plugin is complete, with Pro perks on top. That's it." - Oliver Lossmann, Quiet Plugins
 
 How it works:
 
@@ -111,6 +111,10 @@ Only if you turn on checking of external links (it's off by default). Then your 
 3. Settings: choose what to scan, skip domains you don't want checked, and get a weekly email only when something is broken.
 
 == Changelog ==
+
+= 0.3.3 =
+* New: a quiet line at the bottom of LinkHound's screens, "Liked it, or not? Leave a review on WordPress.org". No notice, no timer, nothing is asked for.
+* New: when GooseWatch is installed, LinkHound tells it how many links on your site start with http://, so its mixed-content result can point to them.
 
 = 0.3.2 =
 * New: links in Elementor pages (including Theme Builder headers and footers), ACF fields (URL, link, WYSIWYG and oEmbed, also in repeaters) and custom menu links are found and fixed, free. Elementor and ACF are picked up when those plugins are active.

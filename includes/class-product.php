@@ -26,6 +26,7 @@ class Product {
 			'order'   => 10,
 			'dashicon' => 'dashicons-admin-links',
 			'help'    => 'https://quietplugins.com/linkhound/help/',
+			'reviews' => 'https://wordpress.org/support/plugin/linkhound-broken-link-checker/reviews/#new-post',
 			'color'   => '#c2410c', // LinkHound orange, on its reports.
 			// Shown once, quietly, in our own Settings tab. LinkHound Pro sets 'active'.
 			'pro'     => array(
