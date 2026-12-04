@@ -214,27 +214,6 @@
 .qp-pill-pro { margin-left: 6px; vertical-align: 2px; background: #eaf1ff; color: var(--qp-accent-dark); }
 .qp-panel > .notice { margin: 16px 0 4px; }
 
-/* The license SDK's account and activation screens, framed in a plugin's header and tabs */
-.qp-framed .qp-panel { padding-top: 12px; }
-.qp-framed .qp-license-summary { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #f0f2f6; }
-.qp-framed .qp-panel .wrap { margin: 0; }
-.qp-framed .qp-panel .nav-tab-wrapper { display: none; } /* The license SDK's own one-tab bar; our tabs are above. */
-.qp-framed .qp-panel .postbox { border: 0; box-shadow: none; background: transparent; }
-.qp-framed .qp-panel .postbox .hndle,
-.qp-framed .qp-panel .postbox h3 { border: 0; padding-left: 0; }
-.qp-framed .qp-panel table.fs-key-value-table { border-collapse: collapse; }
-.qp-framed .qp-panel .fs-key-value-table tr td { border-top: 1px solid #f0f2f6; padding: 10px 12px 10px 0; }
-.qp-framed .qp-panel code,
-.qp-framed .qp-panel var,
-.qp-framed .qp-panel .fs-key-value-table td { font-family: inherit; font-style: normal; background: transparent; }
-
-/* The license SDK's "Change license" popup: it wraps the "Other" key field in a 30px box with
-   overflow hidden, but WordPress's admin fields are taller now, so it got cut off. */
-.fs-modal.fs-modal-license-activation td.fs-other-license-key-container > div { height: auto; overflow: visible; display: flex; align-items: center; gap: 8px; }
-.fs-modal.fs-modal-license-activation td.fs-other-license-key-container > div input[type="text"] { flex: 1; min-width: 0; }
-.fs-modal.fs-modal-license-activation td.fs-other-license-key-container > div label { white-space: nowrap; }
-.fs-modal .fs-modal-body table td { vertical-align: middle; padding-top: 4px; padding-bottom: 4px; }
-
 /* Home */
 .qp-body:has(.qp-products) { max-width: 1320px; }
 .qp-wrap .qp-section-title { font-size: 17px; font-weight: 600; color: var(--qp-text); margin: 0 0 12px; }

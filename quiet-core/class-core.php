@@ -37,7 +37,8 @@ class Core {
 	const MENU_OPTION = 'quiet_plugins_menu';
 
 	/** Where a plugin can live: inside our menu, its own top-level item, Settings, or Tools. */
-	const PLACES = array( 'quiet', 'top', 'settings', 'tools' );
+	// 'auto' (the default): its own menu item when it's the only Quiet Plugin, under Quiet Plugins once there are two or more.
+	const PLACES = array( 'auto', 'quiet', 'top', 'settings', 'tools' );
 
 	private static string $url     = '';
 	private static string $version = '';
@@ -62,6 +63,105 @@ class Core {
 		add_filter( 'plugin_row_meta', array( __CLASS__, 'plugin_row_meta' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'plugins_css' ) );
 		add_filter( 'admin_footer_text', array( __CLASS__, 'footer_text' ), 20 );
+		// Finding a plugin: "Open" on the Plugins screen, straight to it after activating,
+		// and in WordPress's own command search (Ctrl+K).
+		add_filter( 'plugin_action_links', array( __CLASS__, 'open_link' ), 10, 2 );
+		add_action( 'activated_plugin', array( __CLASS__, 'remember_activation' ), 10, 2 );
+		add_action( 'admin_init', array( __CLASS__, 'open_after_activation' ), 99 );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'commands' ) );
+	}
+
+	/** The product whose main plugin file is $file (plugins/x/x.php form), or ''. */
+	private static function product_for_file( string $file ): string {
+		foreach ( self::products() as $slug => $p ) {
+			if ( '' !== (string) $p['file'] && plugin_basename( (string) $p['file'] ) === $file ) {
+				return (string) $slug;
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * "Open" first among a plugin's links on the Plugins screen: wherever it sits in
+	 * the menu, this leads to it.
+	 *
+	 * @param array  $links The row's action links.
+	 * @param string $file  The plugin file.
+	 */
+	public static function open_link( $links, $file ) {
+		$slug = self::product_for_file( (string) $file );
+		if ( '' === $slug || ! is_array( $links ) || ! current_user_can( self::products()[ $slug ]['cap'] ) ) {
+			return $links;
+		}
+		array_unshift( $links, '<a href="' . esc_url( self::url( $slug ) ) . '">' . esc_html__( 'Open', 'linkhound-broken-link-checker' ) . '</a>' );
+		return $links;
+	}
+
+	/**
+	 * Note which plugin was just activated, to open it on the next screen. Not when
+	 * several are activated at once, network-wide, or outside a normal admin click.
+	 *
+	 * @param string $plugin       The plugin file.
+	 * @param bool   $network_wide Activated for the whole network.
+	 */
+	public static function remember_activation( $plugin, $network_wide = false ): void {
+		static $seen = 0;
+		if ( $network_wide || ! is_admin() || ! get_current_user_id() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+			return;
+		}
+		$key = 'quiet_plugins_open_' . get_current_user_id();
+		// A second activation in the same request = several at once: open none of them.
+		if ( ++$seen > 1 ) {
+			delete_transient( $key );
+			return;
+		}
+		set_transient( $key, (string) $plugin, MINUTE_IN_SECONDS );
+	}
+
+	/** The screen after activating one of ours: go straight to it. */
+	public static function open_after_activation(): void {
+		$key = 'quiet_plugins_open_' . get_current_user_id();
+		$file = get_transient( $key );
+		if ( false === $file ) {
+			return;
+		}
+		delete_transient( $key );
+		if ( wp_doing_ajax() ) {
+			return;
+		}
+		$slug = self::product_for_file( (string) $file );
+		if ( '' === $slug || ! current_user_can( self::products()[ $slug ]['cap'] ) ) {
+			return;
+		}
+		wp_safe_redirect( self::url( $slug ) );
+		exit;
+	}
+
+	/** Each plugin in WordPress's command search (Ctrl+K), for people who can open it. */
+	public static function commands(): void {
+		if ( ! wp_script_is( 'wp-commands', 'registered' ) ) {
+			return;
+		}
+		$items = array();
+		foreach ( self::visible_products() as $slug => $p ) {
+			$items[] = array(
+				'name'   => 'quiet-plugins/open-' . $slug,
+				/* translators: %s: plugin name as shown in the admin menu. */
+				'label'  => sprintf( __( 'Open %s', 'linkhound-broken-link-checker' ), $p['label'] ),
+				'search' => trim( implode( ' ', array( $p['label'], $p['name'], (string) $p['search'] ) ) ),
+				'url'    => self::url( (string) $slug ),
+			);
+		}
+		if ( ! $items ) {
+			return;
+		}
+		wp_register_script( 'quiet-plugins-commands', false, array( 'wp-commands', 'wp-data' ), self::$version, true );
+		wp_enqueue_script( 'quiet-plugins-commands' );
+		$data = wp_json_encode( $items, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+		wp_add_inline_script(
+			'quiet-plugins-commands',
+			'(function(items){var s=window.wp&&wp.commands&&wp.commands.store;if(!s||!wp.data){return;}items.forEach(function(c){wp.data.dispatch(s).registerCommand({name:c.name,label:c.label,searchLabel:c.search,callback:function(o){if(o&&o.close){o.close();}window.location.href=c.url;}});});})(' . $data . ');'
+		);
 	}
 
 	/** The contact page, with the plugin already picked when there is one. */
@@ -238,13 +338,35 @@ class Core {
 
 	private static function menu_prefs(): array {
 		$prefs = get_option( self::MENU_OPTION, array() );
-		return is_array( $prefs ) ? $prefs : array();
+		$prefs = is_array( $prefs ) ? $prefs : array();
+		// Before 'auto' existed, saving any Settings form stored 'quiet' without anyone
+		// choosing it. Read those as 'auto' once, so a lone plugin gets its own menu item.
+		if ( (int) ( $prefs['_v'] ?? 0 ) < 2 && is_admin() ) {
+			foreach ( $prefs as $slug => $row ) {
+				if ( is_array( $row ) && 'quiet' === ( $row['where'] ?? '' ) ) {
+					$prefs[ $slug ]['where'] = 'auto';
+				}
+			}
+			$prefs['_v'] = 2;
+			update_option( self::MENU_OPTION, $prefs, true );
+		}
+		return $prefs;
 	}
 
-	/** Where a plugin lives in the admin menu: quiet, top, settings or tools. */
+	/** What the person picked: auto, quiet, top, settings or tools. */
+	public static function choice( string $slug ): string {
+		$where = (string) ( self::menu_prefs()[ $slug ]['where'] ?? 'auto' );
+		return in_array( $where, self::PLACES, true ) ? $where : 'auto';
+	}
+
+	/** Where a plugin lives in the admin menu right now: quiet, top, settings or tools. */
 	public static function place( string $slug ): string {
-		$where = (string) ( self::menu_prefs()[ $slug ]['where'] ?? 'quiet' );
-		return in_array( $where, self::PLACES, true ) ? $where : 'quiet';
+		$where = self::choice( $slug );
+		if ( 'auto' === $where ) {
+			// Alone, a "Quiet Plugins" menu only hides the plugin from someone who doesn't know the name.
+			return count( self::products() ) > 1 ? 'quiet' : 'top';
+		}
+		return $where;
 	}
 
 	/** The admin file a place hangs under (for menu highlighting). */
@@ -283,11 +405,12 @@ class Core {
 		if ( ! $p || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		$where  = self::place( $slug );
+		$where  = self::choice( $slug );
 		$custom = (string) ( self::menu_prefs()[ $slug ]['name'] ?? '' );
 		$places = array(
-			'quiet'    => __( 'Under Quiet Plugins', 'linkhound-broken-link-checker' ),
-			'top'      => __( 'As its own menu item', 'linkhound-broken-link-checker' ),
+			'auto'     => __( 'On its own, or under Quiet Plugins when you have more than one', 'linkhound-broken-link-checker' ),
+			'quiet'    => __( 'Always under Quiet Plugins', 'linkhound-broken-link-checker' ),
+			'top'      => __( 'Always as its own menu item', 'linkhound-broken-link-checker' ),
 			'settings' => __( 'Under Settings', 'linkhound-broken-link-checker' ),
 			'tools'    => __( 'Under Tools', 'linkhound-broken-link-checker' ),
 		);
@@ -339,9 +462,9 @@ class Core {
 		}
 		$prefs = self::menu_prefs();
 		$row   = is_array( $prefs[ $slug ] ?? null ) ? $prefs[ $slug ] : array();
-		$where = isset( $_POST['quiet_plugins_menu_where'] ) ? sanitize_key( wp_unslash( $_POST['quiet_plugins_menu_where'] ) ) : 'quiet';
+		$where = isset( $_POST['quiet_plugins_menu_where'] ) ? sanitize_key( wp_unslash( $_POST['quiet_plugins_menu_where'] ) ) : 'auto';
 
-		$row['where'] = in_array( $where, self::PLACES, true ) ? $where : 'quiet';
+		$row['where'] = in_array( $where, self::PLACES, true ) ? $where : 'auto';
 		// A product that switched renaming off keeps whatever name was stored before.
 		if ( ! empty( $p['rename'] ) && isset( $_POST['quiet_plugins_menu_name'] ) ) {
 			$row['name'] = mb_substr( trim( sanitize_text_field( wp_unslash( $_POST['quiet_plugins_menu_name'] ) ) ), 0, 40 );
@@ -358,8 +481,7 @@ class Core {
 	public static function tidy_menu(): void {
 		global $submenu;
 		// Every plugin moved out: the menu itself goes. It stays registered (and is only
-		// removed here, after the access check) so Home and add-on pages such as the
-		// license screen keep working.
+		// removed here, after the access check) so Home and add-on pages keep working.
 		if ( ! self::inside( self::visible_products() ) ) {
 			remove_menu_page( self::MENU );
 			// Its submenu too: WordPress looks up a page's parent there after our
@@ -428,6 +550,8 @@ class Core {
 					'pro'      => array(), // url, title, features[], active (the Pro add-on sets active).
 					'rename'   => true, // Own menu name (free in every Quiet Plugin). A product may set false to opt out.
 					'dashicon' => 'dashicons-admin-generic', // Used when it's its own top-level menu item.
+					'file'     => '', // The plugin's main file: "Open" link, open after activation.
+					'search'   => '', // Extra words for the command search, like "broken links".
 				)
 			);
 			// 'label' is what people see in wp-admin; 'name' stays the plugin's own name
@@ -563,7 +687,8 @@ class Core {
 				return true;
 			}
 		}
-		return false;
+		// No menu, but an add-on's Home tab (settings export) must stay reachable.
+		return count( (array) apply_filters( 'quiet_plugins_home_tabs', array( 'overview' => '' ) ) ) > 1;
 	}
 
 	/** Link to a product's screen. Safe to call anywhere, cron and email included. */
@@ -572,7 +697,7 @@ class Core {
 	}
 
 	public static function assets( $hook ): void {
-		// Our screens, and hidden pages that belong to one of our plugins (license, account).
+		// Our screens, and hidden pages that belong to one of our plugins (an add-on's own pages).
 		if ( ! in_array( $hook, self::$hooks, true ) && '' === self::owner_of_current_page() ) {
 			return;
 		}

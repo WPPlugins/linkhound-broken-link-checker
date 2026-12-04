@@ -28,7 +28,6 @@ class Admin {
 		foreach ( array( 'scan', 'recheck', 'edit', 'unlink', 'ignore', 'unignore' ) as $action ) {
 			add_action( 'wp_ajax_linkhound_' . $action, array( __CLASS__, 'ajax_' . $action ) );
 		}
-		add_filter( 'plugin_action_links_' . plugin_basename( LINKHOUND_FILE ), array( __CLASS__, 'action_links' ) );
 		add_action( 'admin_init', array( __CLASS__, 'privacy_text' ) );
 	}
 
@@ -91,11 +90,6 @@ class Admin {
 		);
 	}
 
-	public static function action_links( array $links ): array {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Broken links', 'linkhound-broken-link-checker' ) . '</a>' );
-		return $links;
-	}
-
 	public static function assets( string $hook ): void {
 		if ( ! self::is_our_screen( $hook ) ) {
 			return;
@@ -141,9 +135,6 @@ class Admin {
 		$tabs = self::tabs();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a link that only picks which tab to show; nothing is changed.
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'links';
-		if ( 'pro' === $tab ) {
-			$tab = 'alerts'; // Pro's old "Alerts & Schedule" tab, from old links and emails.
-		}
 		if ( ! isset( $tabs[ $tab ] ) ) {
 			$tab = 'links';
 		}

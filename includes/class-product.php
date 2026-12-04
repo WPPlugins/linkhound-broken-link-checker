@@ -25,6 +25,8 @@ class Product {
 			'badge'   => static fn() => (int) DB::status_counts()[ DB::BROKEN ],
 			'order'   => 10,
 			'dashicon' => 'dashicons-admin-links',
+			'file'     => LINKHOUND_FILE,
+			'search'   => __( 'broken links link checker redirects', 'linkhound-broken-link-checker' ),
 			'help'    => 'https://quietplugins.com/linkhound/help/',
 			'reviews' => 'https://wordpress.org/support/plugin/linkhound-broken-link-checker/reviews/#new-post',
 			'color'   => '#c2410c', // LinkHound orange, on its reports.

@@ -4,7 +4,7 @@ Tags: broken links, broken link checker, link checker, dead links, 404
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.3.3
+Stable tag: 0.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,7 +31,7 @@ How it works:
 * **Catches it the moment it happens.** Move a page to the trash that other pages link to, and the Pages screen tells you right away how many links just broke, with Undo to put the page back exactly as it was. A broken link to one of your own pages says why ("Old pricing is in the trash") with a one-click fix.
 * **Multilingual sites.** Works with Polylang and WPML: links to translated pages and to each language's home page are checked directly, like any other link to your own site.
 * **Weekly email digest.** Sent by your own site, only when there are broken links to fix. It is on by default and goes to the site's admin address. Change the address or switch it off under LinkHound > Settings.
-* **Your menu, your words.** Keep LinkHound under Quiet Plugins, or move it to its own menu item, under Settings or under Tools, and call it what it does, like "Broken links" (Settings tab).
+* **Your menu, your words.** LinkHound has its own menu item (grouped under Quiet Plugins once you use two or more of them). You can also move it under Settings or Tools and call it what it does, like "Broken links" (Settings tab).
 
 = What gets checked =
 
@@ -74,7 +74,7 @@ The weekly email is sent by your own WordPress site through its normal mail setu
 == Installation ==
 
 1. Install and activate the plugin.
-2. Go to **Quiet Plugins > LinkHound** in the admin menu and click **Scan now**. Links to your own site are checked right away.
+2. Open **LinkHound** in the admin menu (under **Quiet Plugins** if you use more than one of them) and click **Scan now**. Links to your own site are checked right away.
 3. Optional: click **Check links to other websites too** if you also want external links checked.
 4. Fix broken links from the list, or wait for the weekly email.
 
@@ -111,6 +111,10 @@ Only if you turn on checking of external links (it's off by default). Then your 
 3. Settings: choose what to scan, skip domains you don't want checked, and get a weekly email only when something is broken.
 
 == Changelog ==
+
+= 0.3.4 =
+* New: when LinkHound is your only Quiet Plugin, it has its own item in the admin menu. With two or more, they share the Quiet Plugins menu. A place you picked yourself is kept.
+* New: an "Open" link on the Plugins screen, LinkHound opens right after you activate it, and WordPress's command search (Ctrl+K) finds it, for example when you type "broken links".
 
 = 0.3.3 =
 * New: a quiet line at the bottom of LinkHound's screens, "Liked it, or not? Leave a review on WordPress.org". No notice, no timer, nothing is asked for.
